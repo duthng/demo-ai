@@ -17,6 +17,9 @@ jobs:
   report:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v5
+
       - name: Download Test Results
         uses: actions/download-artifact@v5
         with:
@@ -31,6 +34,7 @@ jobs:
           name: Unit Test Results
           path: 'test-reports/**/TEST-*.xml'
           reporter: java-junit
+          list-files: 'false'
           fail-on-error: false
 
       - name: Generate Summary in GitHub Step Summary
