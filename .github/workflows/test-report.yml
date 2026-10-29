@@ -34,7 +34,7 @@ jobs:
           name: Unit Test Results
           path: 'test-reports/**/TEST-*.xml'
           reporter: java-junit
-          list-files: 'none'
+          list-files: 'all'
           fail-on-error: false
 
       - name: Generate Summary in GitHub Step Summary
