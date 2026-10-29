@@ -1,0 +1,74 @@
+name: Test Report
+
+on:
+  workflow_run:
+    workflows: ["Build and Test"]
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Test Results
+        uses: actions/download-artifact@v5
+        with:
+          name: test-reports
+          path: test-reports
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish Test Report to GitHub Checks
+        uses: dorny/test-reporter@v3
+        with:
+          name: Unit Test Results
+          path: 'test-reports/**/TEST-*.xml'
+          reporter: java-junit
+          fail-on-error: false
+
+      - name: Generate Summary in GitHub Step Summary
+        run: |
+          echo "## 📊 Unit Test Report" >> $GITHUB_STEP_SUMMARY
+          echo "**Triggered by:** [Build and Test #${{ github.event.workflow_run.run_number }}](${{ github.event.workflow_run.html_url }})" >> $GITHUB_STEP_SUMMARY
+          echo "**Conclusion:** \`${{ github.event.workflow_run.conclusion }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          TOTAL=0
+          FAILURES=0
+          ERRORS=0
+          SKIPPED=0
+          TIME="0"
+
+          for f in $(find test-reports -name "TEST-*.xml"); do
+            if [ -f "$f" ]; then
+              t=$(grep -oE 'tests="[0-9]+"' "$f" | head -1 | cut -d'"' -f2)
+              fl=$(grep -oE 'failures="[0-9]+"' "$f" | head -1 | cut -d'"' -f2)
+              e=$(grep -oE 'errors="[0-9]+"' "$f" | head -1 | cut -d'"' -f2)
+              s=$(grep -oE 'skipped="[0-9]+"' "$f" | head -1 | cut -d'"' -f2)
+              tm=$(grep -oE 'time="[0-9.]+"' "$f" | head -1 | cut -d'"' -f2)
+
+              TOTAL=$((TOTAL + ${t:-0}))
+              FAILURES=$((FAILURES + ${fl:-0}))
+              ERRORS=$((ERRORS + ${e:-0}))
+              SKIPPED=$((SKIPPED + ${s:-0}))
+              TIME=$(awk "BEGIN {print $TIME + ${tm:-0}}")
+            fi
+          done
+
+          FAILED=$((FAILURES + ERRORS))
+          PASSED=$((TOTAL - FAILED - SKIPPED))
+
+          echo "| Metric | Count |" >> $GITHUB_STEP_SUMMARY
+          echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
+          echo "| 📋 **Total Tests** | $TOTAL |" >> $GITHUB_STEP_SUMMARY
+          echo "| ✅ **Passed** | $PASSED |" >> $GITHUB_STEP_SUMMARY
+          echo "| ❌ **Failed** | $FAILED |" >> $GITHUB_STEP_SUMMARY
+          echo "| ⚠️ **Skipped** | $SKIPPED |" >> $GITHUB_STEP_SUMMARY
+          echo "| ⏱️ **Duration** | ${TIME}s |" >> $GITHUB_STEP_SUMMARY
