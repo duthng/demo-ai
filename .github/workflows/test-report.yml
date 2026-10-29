@@ -34,15 +34,16 @@ jobs:
           name: Unit Test Results
           path: 'test-reports/**/TEST-*.xml'
           reporter: java-junit
-          list-files: 'all'
+          list-files: 'none'
           fail-on-error: false
 
-      - name: Generate Summary in GitHub Step Summary
+      - name: Generate Test and Coverage Summary
         run: |
-          echo "## 📊 Unit Test Report" >> $GITHUB_STEP_SUMMARY
+          echo "## 📊 Test & Code Coverage Report" >> $GITHUB_STEP_SUMMARY
           echo "**Triggered by:** [Build and Test #${{ github.event.workflow_run.run_number }}](${{ github.event.workflow_run.html_url }})" >> $GITHUB_STEP_SUMMARY
           echo "**Conclusion:** \`${{ github.event.workflow_run.conclusion }}\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### 🧪 Unit Tests" >> $GITHUB_STEP_SUMMARY
 
           TOTAL=0
           FAILURES=0
@@ -76,3 +77,46 @@ jobs:
           echo "| ❌ **Failed** | $FAILED |" >> $GITHUB_STEP_SUMMARY
           echo "| ⚠️ **Skipped** | $SKIPPED |" >> $GITHUB_STEP_SUMMARY
           echo "| ⏱️ **Duration** | ${TIME}s |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          python3 -c "
+          import glob, csv, os
+
+          csv_files = glob.glob('test-reports/**/jacoco.csv', recursive=True)
+          summary_file = os.environ.get('GITHUB_STEP_SUMMARY')
+
+          if csv_files:
+              t_inst_c = t_inst_m = t_br_c = t_br_m = t_line_c = t_line_m = 0
+              classes = []
+              with open(csv_files[0], 'r', encoding='utf-8') as f:
+                  reader = csv.DictReader(f)
+                  for r in reader:
+                      lc, lm = int(r['LINE_COVERED']), int(r['LINE_MISSED'])
+                      bc, bm = int(r['BRANCH_COVERED']), int(r['BRANCH_MISSED'])
+                      ic, im = int(r['INSTRUCTION_COVERED']), int(r['INSTRUCTION_MISSED'])
+                      t_line_c += lc; t_line_m += lm
+                      t_br_c += bc; t_br_m += bm
+                      t_inst_c += ic; t_inst_m += im
+                      l_tot = lc + lm
+                      l_pct = f'{(lc / l_tot * 100):.1f}%' if l_tot > 0 else 'N/A'
+                      classes.append((r['PACKAGE'], r['CLASS'], l_pct, f'{lc}/{l_tot}'))
+
+              def pct(c, m):
+                  tot = c + m
+                  return f'{(c / tot * 100):.1f}%' if tot > 0 else 'N/A'
+
+              with open(summary_file, 'a', encoding='utf-8') as out:
+                  out.write('### 🛡️ JaCoCo Code Coverage\n')
+                  out.write('| Coverage Type | Covered | Total | Percentage |\n')
+                  out.write('| :--- | :--- | :--- | :--- |\n')
+                  out.write(f'| 📝 **Lines** | {t_line_c} | {t_line_c + t_line_m} | **{pct(t_line_c, t_line_m)}** |\n')
+                  out.write(f'| 🔀 **Branches** | {t_br_c} | {t_br_c + t_br_m} | **{pct(t_br_c, t_br_m)}** |\n')
+                  out.write(f'| ⚙️ **Instructions** | {t_inst_c} | {t_inst_c + t_inst_m} | **{pct(t_inst_c, t_inst_m)}** |\n\n')
+                  if classes:
+                      out.write('<details><summary><b>📋 Class-by-Class Coverage Breakdown</b></summary>\n\n')
+                      out.write('| Package | Class | Line Coverage |\n')
+                      out.write('| :--- | :--- | :--- |\n')
+                      for pkg, cls, lpct, lcnt in classes:
+                          out.write(f'| `{pkg}` | `{cls}` | {lpct} ({lcnt}) |\n')
+                      out.write('\n</details>\n')
+          "
