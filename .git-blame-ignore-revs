@@ -1,2 +1,5 @@
 # Initial Spotless (google-java-format AOSP) reformat
 b4c09946fdb93a3256ec83a7020a949dfe7d926d
+
+# second commit where convert google-java-format to eclipse config file
+8f082023f91eb3f17ca37236d8dbf5bb0c6755d9
