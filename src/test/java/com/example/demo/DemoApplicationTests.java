@@ -12,7 +12,8 @@ import org.springframework.context.annotation.Import;
 @SpringBootTest
 class DemoApplicationTests {
 
-    @Autowired private DemoApplication demoApplication;
+    @Autowired
+    private DemoApplication demoApplication;
 
     @Test
     void contextLoads() {

@@ -25,68 +25,68 @@ public class DemoApplication {
             produces = MediaType.TEXT_HTML_VALUE)
     public String helloWorld() {
         return """
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Hello World</title>
-            <style>
-                * {
-                    box-sizing: border-box;
-                }
-                body {
-                    margin: 0;
-                    height: 100vh;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-                    background: linear-gradient(135deg, #1e1e2f 0%, #11111b 100%);
-                    color: #cdd6f4;
-                }
-                .card {
-                    background: rgba(255, 255, 255, 0.05);
-                    backdrop-filter: blur(12px);
-                    border: 1px solid rgba(255, 255, 255, 0.12);
-                    border-radius: 20px;
-                    padding: 48px 64px;
-                    text-align: center;
-                    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-                }
-                h1 {
-                    font-size: 3.5rem;
-                    margin: 0 0 16px;
-                    background: linear-gradient(90deg, #89b4fa, #cba6f7);
-                    -webkit-background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                }
-                p {
-                    font-size: 1.25rem;
-                    margin: 0 0 24px;
-                    color: #a6adc8;
-                }
-                .badge {
-                    display: inline-block;
-                    padding: 8px 18px;
-                    background: rgba(137, 180, 250, 0.15);
-                    color: #89b4fa;
-                    border: 1px solid rgba(137, 180, 250, 0.3);
-                    border-radius: 9999px;
-                    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-                    font-size: 0.95rem;
-                }
-            </style>
-        </head>
-        <body>
-            <div class="card">
-                <h1>Hello, World!</h1>
-                <p>Your Spring Boot application is running on port 8080.</p>
-                <div class="badge">http://localhost:8080</div>
-            </div>
-        </body>
-        </html>
-        """;
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Hello World</title>
+                    <style>
+                        * {
+                            box-sizing: border-box;
+                        }
+                        body {
+                            margin: 0;
+                            height: 100vh;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                            background: linear-gradient(135deg, #1e1e2f 0%, #11111b 100%);
+                            color: #cdd6f4;
+                        }
+                        .card {
+                            background: rgba(255, 255, 255, 0.05);
+                            backdrop-filter: blur(12px);
+                            border: 1px solid rgba(255, 255, 255, 0.12);
+                            border-radius: 20px;
+                            padding: 48px 64px;
+                            text-align: center;
+                            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+                        }
+                        h1 {
+                            font-size: 3.5rem;
+                            margin: 0 0 16px;
+                            background: linear-gradient(90deg, #89b4fa, #cba6f7);
+                            -webkit-background-clip: text;
+                            -webkit-text-fill-color: transparent;
+                        }
+                        p {
+                            font-size: 1.25rem;
+                            margin: 0 0 24px;
+                            color: #a6adc8;
+                        }
+                        .badge {
+                            display: inline-block;
+                            padding: 8px 18px;
+                            background: rgba(137, 180, 250, 0.15);
+                            color: #89b4fa;
+                            border: 1px solid rgba(137, 180, 250, 0.3);
+                            border-radius: 9999px;
+                            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                            font-size: 0.95rem;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="card">
+                        <h1>Hello, World!</h1>
+                        <p>Your Spring Boot application is running on port 8080.</p>
+                        <div class="badge">http://localhost:8080</div>
+                    </div>
+                </body>
+                </html>
+                """;
     }
 
     @EventListener(ApplicationReadyEvent.class)
