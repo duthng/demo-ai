@@ -13,18 +13,26 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class DemoApplicationTests {
 
     @Autowired
-    private DemoApplication demoApplication;
+    private DemoApplication
+            demoApplication;
 
     @Test
     void contextLoads() {
-        assertNotNull(demoApplication);
+        assertNotNull(
+                demoApplication);
     }
 
     @Test
     void helloWorldEndpointReturnsValidHtml() {
         String response = demoApplication.helloWorld();
         assertNotNull(response);
-        assertTrue(response.contains("Hello, World!"));
+        assertTrue(response.contains("Hello, World!"
+
+
+                )
+
+
+        );
         assertTrue(response.contains("http://localhost:8080"));
     }
 
