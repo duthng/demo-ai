@@ -167,10 +167,6 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <!--ratchetFrom first hash that we introduced spotless, use something like origin/main or
-                    origin/develop with required CI to fetch all history(fetch-depth:0), and we don't want to
-                    slow down CI.-->
-                    <ratchetFrom>2f166c58fc32e2dafc78eba16b31efcb1602caae</ratchetFrom>
                     <lineEndings>PRESERVE</lineEndings>
                     <java>
                         <excludes>
