@@ -43,7 +43,10 @@ On Windows PowerShell:
 
 ## Git Blame Setup
 
-To skip the initial repository-wide formatting commit when running `git blame` locally:
+IntelliJ and GitHub's diff recognize .git-blame-ignore-revs automatically.
+
+If you want to skip the initial repository-wide formatting commit when running `git blame` in console locally use below
+command:
 
 ```bash
 git config blame.ignoreRevsFile .git-blame-ignore-revs
