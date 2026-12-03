@@ -153,6 +153,36 @@
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>3.12.0</version>
+                <executions>
+                    <execution>
+                        <id>spotless-check</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <!--ratchetFrom first hash that we introduced spotless, use something like origin/main or
+                    origin/develop with required CI to fetch all history(fetch-depth:0), and we don't want to
+                    slow down CI.-->
+                    <ratchetFrom>2f166c58fc32e2dafc78eba16b31efcb1602caae</ratchetFrom>
+                    <lineEndings>PRESERVE</lineEndings>
+                    <java>
+                        <excludes>
+                            <exclude>target/**</exclude>
+                        </excludes>
+                        <googleJavaFormat>
+                            <style>AOSP</style>
+                            <reorderImports>true</reorderImports>
+                        </googleJavaFormat>
+                    </java>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 
